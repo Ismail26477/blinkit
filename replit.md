@@ -44,6 +44,12 @@ VedaAI is a Blinkit-inspired quick commerce grocery delivery web application bui
    - Quick-add buttons similar to Blinkit
    - Category-based navigation
 
+7. **Security**
+   - CSRF protection on all state-changing routes using Flask-WTF
+   - Password hashing with Werkzeug
+   - Session-based authentication
+   - SQL injection protection with parameterized queries
+
 ## Project Architecture
 
 ### Database Schema
@@ -89,3 +95,28 @@ VedaAI is a Blinkit-inspired quick commerce grocery delivery web application bui
 
 ## Recent Changes
 - October 25, 2025: Initial MVP implementation with all core features
+- October 25, 2025: Added Flask-WTF CSRF protection across all forms and AJAX requests
+
+## Dependencies
+- flask - Web framework
+- flask-wtf - CSRF protection and form handling
+- psycopg2-binary - PostgreSQL adapter
+- werkzeug - Password hashing and security utilities
+
+## How to Use
+1. The application automatically runs on port 5000
+2. Visit the homepage to browse products by category
+3. Register a new account or login with existing credentials
+4. Add products to cart using the "ADD" button
+5. View cart and proceed to checkout
+6. Track orders in the "Orders" section
+7. Admin users can access the admin panel at `/admin`
+
+## Testing the Application
+- Browse products and categories on the homepage
+- Search for products using the search bar
+- Register a new user account
+- Login and add items to cart
+- Complete a checkout with delivery address
+- View order history
+- Login as admin (admin@vedaai.com / admin123) to manage products and orders
