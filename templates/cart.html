@@ -79,10 +79,12 @@ function updateQuantity(cartId, newQuantity) {
         return;
     }
     
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
     fetch(`/update-cart/${cartId}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
+            'X-CSRFToken': csrfToken
         },
         body: JSON.stringify({ quantity: newQuantity })
     })
@@ -97,8 +99,12 @@ function updateQuantity(cartId, newQuantity) {
 function removeFromCart(cartId) {
     if (!confirm('Remove this item from cart?')) return;
     
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
     fetch(`/remove-from-cart/${cartId}`, {
-        method: 'POST'
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': csrfToken
+        }
     })
     .then(response => response.json())
     .then(data => {

@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify, flash
+from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
 import psycopg2
@@ -8,6 +9,7 @@ from functools import wraps
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SESSION_SECRET', 'vedaai-secret-key-2024')
+csrf = CSRFProtect(app)
 
 def get_db_connection():
     conn = psycopg2.connect(os.environ['DATABASE_URL'])

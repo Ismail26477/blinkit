@@ -9,6 +9,7 @@
     <div class="checkout-content">
         <div class="checkout-form">
             <form method="POST" action="{{ url_for('checkout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="checkout-section">
                     <h3><i class="fas fa-map-marker-alt"></i> Delivery Address</h3>
                     <div class="form-group">
